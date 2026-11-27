@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3D Circular Orbit - nan</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: #050507;
+      overflow: hidden;
+      font-family: KD Jayavarman I, -apple-system, sans-serif;
+    }
+
+    #ui {
+      position: relative;
+      width: 460px;
+      height: 460px;
+      display: grid;
+      place-items: center;
+      transform-style: preserve-3d;
+      perspective: 1100px;
+    }
+
+    /* ដាក់អក្សរ nan ឱ្យនៅចំកណ្តាលពិតប្រាកដ */
+    .center-text {
+      position: relative;
+      z-index: 10;
+      font-size: 4.5rem;
+      font-weight: 800;
+      color: #ffffff;
+      letter-spacing: 3px;
+      text-shadow:
+        0 0 12px #ea80b0,
+        0 0 28px #ea80b0,
+        0 0 55px #ff2a85;
+      animation: pulseCenter 2.5s ease-in-out infinite;
+      user-select: none;
+    }
+
+    .love_horizontal {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform-style: preserve-3d;
+      animation: orbitHeart 9000ms linear infinite;
+      animation-delay: calc(var(--i) * -140ms);
+    }
+
+    .love_word {
+      color: #ea80b0;
+      font-size: 1.25rem;
+      font-weight: 600;
+      letter-spacing: 2px;
+      white-space: nowrap;
+      text-shadow: 0 0 10px #ffffff, 0 0 22px #ea80b0;
+      transform: translate(-50%, -50%) rotateZ(-28deg) rotateY(45deg);
+      user-select: none;
+    }
+
+    @keyframes pulseCenter {
+      0%, 100% {
+        transform: scale(1);
+      }
+      50% {
+        transform: scale(1.06);
+      }
+    }
+
+    @keyframes orbitHeart {
+      0% {
+        transform: translate3d(0px, -110px, 0px) scale(0.95);
+      }
+      15% {
+        transform: translate3d(95px, -165px, 65px) scale(1.05);
+      }
+      30% {
+        transform: translate3d(165px, -70px, 90px) scale(1.08);
+      }
+      50% {
+        transform: translate3d(0px, 145px, -40px) scale(0.92);
+      }
+      70% {
+        transform: translate3d(-165px, -70px, -90px) scale(1.08);
+      }
+      85% {
+        transform: translate3d(-95px, -165px, -65px) scale(1.05);
+      }
+      100% {
+        transform: translate3d(0px, -110px, 0px) scale(0.95);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="ui">
+    <!-- អក្សរ nan នៅចំកណ្តាល -->
+    <div class="center-text">កណ្ណិកា</div>
+  </div>
+
+  <script>
+    const ui = document.getElementById("ui");
+    const totalItems = 65;
+
+    for (let i = 0; i < totalItems; i++) {
+      const holder = document.createElement("div");
+      holder.className = "love_horizontal";
+      holder.style.setProperty("--i", i);
+
+      const word = document.createElement("div");
+      word.className = "love_word";
+      word.textContent = "love you";
+
+      holder.appendChild(word);
+      ui.appendChild(holder);
+    }
+  </script>
+</body>
+</html>
